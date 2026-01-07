@@ -2,8 +2,16 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styles from '../styles/App.module.css';
 
-const SuggestionsTable = ({ tableData, onImplement, selectedRows, onRowSelect, implementingRows }) => {
-//   if (tableData.length === 0) return null;
+const SuggestionsTable = ({
+  tableData,
+  showTable,
+  onImplement,
+  selectedRows,
+  onRowSelect,
+  implementingRows,
+}) => {
+  // ✅ KEY: Do NOT render before Search
+  if (!showTable) return null;
 
   return (
     <div className={styles.tableContainer}>
@@ -19,9 +27,13 @@ const SuggestionsTable = ({ tableData, onImplement, selectedRows, onRowSelect, i
             <th className={styles.th}>Action</th>
           </tr>
         </thead>
+
         <tbody>
           {tableData.map((row, i) => (
-            <tr key={i} onClick={() => onRowSelect(i, !selectedRows.includes(i))}>
+            <tr
+              key={i}
+              onClick={() => onRowSelect(i, !selectedRows.includes(i))}
+            >
               <td className={styles.td}>
                 <input
                   type="checkbox"
@@ -33,24 +45,24 @@ const SuggestionsTable = ({ tableData, onImplement, selectedRows, onRowSelect, i
                   onClick={(e) => e.stopPropagation()}
                 />
               </td>
+
               <td className={styles.td}>{row.title}</td>
               <td className={styles.td}>{row.source}</td>
               <td className={styles.td}>{row.priority}</td>
               <td className={styles.td}>{row.detail}</td>
               <td className={styles.td}>{row.status}</td>
+
               <td className={styles.td}>
-                <button className={styles.implementButton}
+                <button
+                  className={styles.implementButton}
                   onClick={(e) => {
                     e.stopPropagation();
                     onImplement(i);
                   }}
-                  disabled={row.status === 'Success' || implementingRows.includes(i)}
+                  disabled={implementingRows.includes(i)}
                 >
                   {implementingRows.includes(i) ? (
-                    <>
-                      <span className={styles.spinner}></span>
-                      {/* Implementing... */}
-                    </>
+                    <span className={styles.spinner}></span>
                   ) : (
                     'Implement'
                   )}
@@ -65,15 +77,8 @@ const SuggestionsTable = ({ tableData, onImplement, selectedRows, onRowSelect, i
 };
 
 SuggestionsTable.propTypes = {
-  tableData: PropTypes.arrayOf(
-    PropTypes.shape({
-      title: PropTypes.string.isRequired,
-      source: PropTypes.string.isRequired,
-      priority: PropTypes.string.isRequired,
-      detail: PropTypes.string.isRequired,
-      status: PropTypes.string.isRequired,
-    })
-  ).isRequired,
+  tableData: PropTypes.array.isRequired,
+  showTable: PropTypes.bool.isRequired, // ✅ NEW
   onImplement: PropTypes.func.isRequired,
   selectedRows: PropTypes.arrayOf(PropTypes.number).isRequired,
   onRowSelect: PropTypes.func.isRequired,

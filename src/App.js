@@ -48,6 +48,7 @@ const App = () => {
             selectedRows={selectedRows}
             onRowSelect={handleRowSelect}
             implementingRows={implementingRows}
+            showTable={tableData.length > 0}  
           />
 
           {tableData.length > 0 && (

@@ -2,7 +2,18 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styles from '../styles/App.module.css';
 
-const ProjectForm = ({ target, setTarget, suggestionBy, setSuggestionBy, onSubmit, loading }) => {
+/* ===== Feature Flags (enable later) ===== */
+const ENABLE_GITHUB_AI = false;
+const ENABLE_MANUAL = false;
+
+const ProjectForm = ({
+  target,
+  setTarget,
+  suggestionBy,
+  setSuggestionBy,
+  onSubmit,
+  loading,
+}) => {
   return (
     <form onSubmit={onSubmit}>
       <div className={styles.field}>
@@ -25,14 +36,28 @@ const ProjectForm = ({ target, setTarget, suggestionBy, setSuggestionBy, onSubmi
           disabled={loading}
         >
           <option value="">Select</option>
+
           <option value="1">GitHub Automated</option>
-          <option value="2">GitHub + AI Assisted</option>
+
+          {/* Hidden but kept for future */}
+          <option value="2" hidden={!ENABLE_GITHUB_AI}>
+            GitHub + AI Assisted
+          </option>
+
           <option value="3">AI Automated</option>
-          <option value="4">Manual</option>
+
+          {/* Hidden but kept for future */}
+          <option value="4" hidden={!ENABLE_MANUAL}>
+            Manual
+          </option>
         </select>
       </div>
 
-      <button type="submit" className={styles.button} disabled={loading}>
+      <button
+        type="submit"
+        className={styles.button}
+        disabled={loading}
+      >
         {loading ? 'Searching...' : 'Search'}
       </button>
     </form>
